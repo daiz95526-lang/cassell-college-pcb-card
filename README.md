@@ -1,75 +1,63 @@
 # Cassell College PCB Card
 
-An unofficial, non-commercial fan-made PCB art project inspired by *Dragon Raja*. The card carries a fictional Cassell College identity and is intended as a two-sided PCB art and fabrication study. It has **no electronic circuit function**.
+A fictional Cassell College credential from the world of *Dragon Raja*, rendered as a double-sided black-and-gold PCB collectible.
 
-## Gallery
+[简体中文](README.zh-CN.md) · [Fabrication](#fabrication) · [Downloads](#downloads) · [PCB Art Studio](#pcb-art-studio)
 
-These are flat previews rendered from the public Gerber artwork. They are not photographs, EasyEDA screenshots, or calibrated solder-mask/ENIG material samples.
+![Cassell College credential, front and back in black and gold, composed from the public Gerbers](images/cover.jpg)
 
-| Front | Back |
-|---|---|
-| ![Front Gerber-derived flat preview](images/front.png) | ![Back Gerber-derived flat preview](images/back.png) |
+## Front and back
 
-The public copy uses the fictional details **RILEY MORGAN / CC-0001**. The original private identity and source artwork are not included.
+| Front · Cassell College credential | Back · Dragon and academy |
+| :---: | :---: |
+| [![World Tree emblem and fictional student details](images/front.png)](images/front.png) | [![Dragon, Latin motto, and Gothic architecture](images/back.png)](images/back.png) |
 
-## Design specifications
+Select either face for its 1800 × 1160 preview. The back is shown as it reads when the card is turned over. All images are renders from the public Gerbers. They depict the intended palette without representing a physical finish sample.
 
-| Property | Value |
-|---|---|
-| PCB type | Decorative, double-sided PCB art |
-| Layers | 2 copper layers |
-| Board size | 85.6 × 54.0 mm |
-| Corner radius | R3.18 mm |
-| Material | FR-4 |
-| Board thickness | 1.0 mm target |
-| Copper weight | 1 oz target |
-| Solder mask | Matte black target, both sides |
-| Surface finish | ENIG target, both sides |
-| Design software | EasyEDA Pro (嘉立创EDA专业版) |
+## Design
 
-Color, thickness, copper weight, and finish are order parameters; Gerber artwork does not set them.
+The **World Tree** seals the front beside the fictional identity **RILEY MORGAN / CC-0001**. A dragon spans the back above the Gothic academy and its motto, **PER ASPERA AD ASTRA**. Matching copper and mask openings on both faces define the gold artwork against the black solder mask. The card is purely decorative and has no circuitry.
 
-## Design features
+[![Close views of the World Tree, dragon linework, and exposed copper artwork](images/details.jpg)](images/details.jpg)
 
-- World Tree emblem and Cassell College identity
-- Fictional student details, including Bloodline Grade S
-- Dragon line art and Gothic architecture
-- Latin motto: **PER ASPERA AD ASTRA**
-- Copper artwork with matching solder-mask openings on both sides
+## Fabrication
 
-The public card text is English/Latin only. Editable-text SVGs, outlined SVGs, and flattened artwork SVGs are included. The [EasyEDA Pro source archive](eda/project/EasyEDA_Editable_Source.zip) includes the project file, editable PCB document, and DFM polygon JSON. Run `scripts/restore_easyeda_source.ps1` after cloning to expand them into their working paths. The EasyEDA Pro project contains a PCB document only: no schematic, components, nets, vias, or drilled holes are part of this art-only design.
+| Property | Public design target |
+| --- | --- |
+| Outline | 85.6 × 54.0 mm, R3.18 mm corners |
+| Stackup | 2-layer FR-4, 1.0 mm nominal, 1 oz outer copper |
+| Finish | Black solder mask and ENIG on both faces |
+| Contents | No components, nets, vias, slots, or drilled holes |
 
-## Project structure
+The editable SVG artwork was outlined and converted to millimetre-scale polygons. The sanitized EasyEDA Pro PCB stores these as copper fills and corresponding solder-mask openings. Its companion converter produces the four artwork layers and the rounded board profile.
 
-```text
-design/                 Editable text, outlined artwork, and fictional card data
-assets/                 Independent vector artwork used by the design sources
-eda/project/            EasyEDA Pro project source archive
-scripts/                 Restore the editable EasyEDA source files
-eda/geometry/           Editable and DFM-adjusted SVG geometry
-eda/tools/              Geometry, Gerber, and preview utilities
-gerber/                 Copper/mask layers, board outline, ZIP, validation
-images/                 Gerber-derived flat front/back gallery previews
-docs/                   Manufacturing, privacy, and validation notes
-reports/                Public build validation summary
-```
+## Manufacturing validation
 
-## Manufacturing
+The original private prototype, the sanitized public board, and this publication have separate manufacturing records. The included Gerber package comes from the sanitized board. EasyEDA Pro V4.1.78 passed strict native DRC. Its comparison export omitted one rear solder-mask opening, so the current download continues to use the existing converter-generated Gerbers. See the [current review and remaining fabrication checks](docs/Manufacturing_Notes.md).
 
-`gerber/Cassell_College_PCB_Card_Gerber.zip` contains Top Copper, Bottom Copper, Top Solder Mask, Bottom Solder Mask, and Board Outline. There is no drill file because the design has no holes. The board outline may need to be selected explicitly as the profile when uploading a no-hole board.
+## Downloads
 
-Suggested order settings are 2-layer FR-4, 85.6 × 54 mm, 1.0 mm, 1 oz copper, black solder mask on both sides, and ENIG. Confirm current factory capabilities, pricing, and production data before ordering. This public revision's Gerbers were generated from the sanitized native PCB fill geometry by the included converter; they were **not exported in the EasyEDA GUI**. Parsing confirms that the Gerber artwork matches the public native polygon geometry and that copper/mask pairs match. **This sanitized PCB has not been reopened in EasyEDA for a fresh GUI DRC. Do not treat this release as factory-approved or production-ready until you open it in EasyEDA Pro, run DRC, and review the manufacturer's preview.**
+| File | Use |
+| --- | --- |
+| [EasyEDA Pro source ZIP](eda/project/EasyEDA_Editable_Source.zip) | Extract into a clean directory, keeping the archived paths. Open the EPRJ3 beside its PCB folder. See [restore instructions](eda/README.md). |
+| [Public Gerber ZIP](gerber/Cassell_College_PCB_Card_Gerber.zip) | Load the four artwork layers and select the GKO profile in CAM. |
+| [SHA-256](SHA256SUMS) · [Release notes](CHANGELOG.md) | Verify the published files and review revision history. |
 
-See [Manufacturing and validation notes](docs/Manufacturing_Notes.md) for the checks performed and the remaining steps.
+## Repository guide
 
-## Development workflow
+| Location | Contents |
+| --- | --- |
+| [assets/](assets/) · [design/](design/) | Vector motifs, editable and outlined artwork, fictional card data |
+| [eda/](eda/) · [scripts/](scripts/) | Native source archive, polygon inputs, conversion tools, and restore script |
+| [gerber/](gerber/) · [reports/](reports/) | Fabrication layers, Gerber readback, and prior public validation evidence |
+| [images/](images/) · [docs/](docs/) | Portfolio images, manufacturing notes, and sharing copy |
 
-Visual concept → editable vector design → PCB polygon geometry → geometry/DFM checks → Gerber generation → fabrication review.
+## PCB Art Studio
 
-Codex and local scripts assisted with SVG generation, geometry conversion, polygon checks, and documentation. No electrical schematic or circuit was invented for this decorative board.
+| Related project | |
+| --- | --- |
+| <a href="https://github.com/daiz95526-lang/rei-00-pcb-art"><img src="https://raw.githubusercontent.com/daiz95526-lang/rei-00-pcb-art/v1.1.0/assets/rei-00-social-preview.jpg" width="320" alt="REI-00 front portrait and reverse dossier, rendered from Gerbers"></a> | **[REI-00 · The First Child](https://github.com/daiz95526-lang/rei-00-pcb-art)**<br>Rei Ayanami and an EVA-00 dossier in fine double-sided copper linework, black solder mask, white silkscreen, and ENIG. |
 
-## Disclaimer and rights
+## Rights
 
-This is an unofficial fan-made project inspired by *Dragon Raja*. It is not affiliated with or endorsed by the original creators or rights holders. Cassell College and related fictional elements are not represented as real institutions. No official authorization is claimed.
-
-No license is included. Rights to source-world names, settings, and any third-party reference material remain with their respective rights holders. Reference images and original private project files were excluded from this public copy; no permission to redistribute third-party material is implied.
+An unofficial, non-commercial *Dragon Raja* fan project. The original creators and rights holders retain their rights, and no endorsement or official authorization is claimed. See [privacy and rights](docs/Privacy_And_Rights.md) for the public identity and distribution scope.

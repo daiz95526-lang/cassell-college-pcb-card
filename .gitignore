@@ -8,3 +8,7 @@ Thumbs.db
 Desktop.ini
 *.log
 *.tmp
+
+# Files expanded from the editable source archive
+/eda/project/pcb/
+/eda/artwork_geometry_dfm_v2.json

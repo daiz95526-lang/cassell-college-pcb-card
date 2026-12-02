@@ -1,0 +1,140 @@
+{
+  "native_drc": {
+    "date": "2026-12-02",
+    "client_version": "4.1.78",
+    "strict": true,
+    "passed": true,
+    "violation_categories": 0,
+    "artwork_fill_counts": {
+      "1": 230,
+      "2": 210,
+      "5": 230,
+      "6": 209
+    },
+    "board_outline_count": 1,
+    "nets": 0,
+    "pcb_source_sha256": "b13926889d73c16cb3811d8606e07cf1bc6287d70eb22d62a2b1aff65e53c456"
+  },
+  "comparisons": {
+    "Gerber_TopLayer.GTL": {
+      "official_regions": 230,
+      "official_bounds_mm": [
+        1.4700000000000002,
+        1.4700000000000002,
+        84.13000000000001,
+        52.53
+      ],
+      "invalid_official_contours_repaired_after_quantization": 0,
+      "official_area_mm2": 433.5800586329509,
+      "prior_area_mm2": 433.5800641021005,
+      "official_only_mm2": 1.1152500002964095e-06,
+      "prior_only_mm2": 6.584399998961846e-06,
+      "total_difference_mm2": 7.699649999258255e-06,
+      "official_clearance_to_edge_mm": 1.4699615732859201,
+      "outside_board_mm2": 0.0
+    },
+    "Gerber_BottomLayer.GBL": {
+      "official_regions": 210,
+      "official_bounds_mm": [
+        1.4699999999999847,
+        1.4700000000000002,
+        84.13,
+        52.53
+      ],
+      "invalid_official_contours_repaired_after_quantization": 0,
+      "official_area_mm2": 465.66684816919746,
+      "prior_area_mm2": 465.6668487573442,
+      "official_only_mm2": 4.855949998050742e-06,
+      "prior_only_mm2": 5.444100000125218e-06,
+      "total_difference_mm2": 1.030004999817596e-05,
+      "official_clearance_to_edge_mm": 1.4699615732859121,
+      "outside_board_mm2": 0.0
+    },
+    "Gerber_TopSolderMaskLayer.GTS": {
+      "official_regions": 230,
+      "official_bounds_mm": [
+        1.4700000000000002,
+        1.4700000000000002,
+        84.13000000000001,
+        52.53
+      ],
+      "invalid_official_contours_repaired_after_quantization": 0,
+      "official_area_mm2": 433.5800586329509,
+      "prior_area_mm2": 433.5800641021005,
+      "official_only_mm2": 1.1152500002964095e-06,
+      "prior_only_mm2": 6.584399998961846e-06,
+      "total_difference_mm2": 7.699649999258255e-06,
+      "official_clearance_to_edge_mm": 1.4699615732859201,
+      "outside_board_mm2": 0.0
+    },
+    "Gerber_BottomSolderMaskLayer.GBS": {
+      "official_regions": 209,
+      "official_bounds_mm": [
+        1.4699999999999847,
+        1.4700000000000002,
+        84.13,
+        52.53
+      ],
+      "invalid_official_contours_repaired_after_quantization": 0,
+      "official_area_mm2": 464.75146590219776,
+      "prior_area_mm2": 465.6668487573442,
+      "official_only_mm2": 4.855949998050742e-06,
+      "prior_only_mm2": 0.9153877110999954,
+      "total_difference_mm2": 0.9153925670499935,
+      "official_clearance_to_edge_mm": 1.4699615732859121,
+      "outside_board_mm2": 0.0
+    }
+  },
+  "native_enig": {
+    "front": {
+      "area_mm2": 433.5800586329492,
+      "minimum_copper_gap_mm": 0.15159740226106327,
+      "copper_without_mask_opening_mm2": 0.0,
+      "mask_opening_without_copper_mm2": 0.0,
+      "exposed_area_vs_prior_diff_mm2": 7.699649999258208e-06
+    },
+    "back": {
+      "area_mm2": 464.75146590220425,
+      "minimum_copper_gap_mm": 0.15670000000000073,
+      "copper_without_mask_opening_mm2": 0.9153822669999963,
+      "mask_opening_without_copper_mm2": 0.0,
+      "exposed_area_vs_prior_diff_mm2": 0.9153925670499936
+    }
+  },
+  "native_export": {
+    "sha256": "977ccd7dc6672b08aaf60e916a6d7c5ae23bf0ffa9a099ccc42cf5e4bce5aed5",
+    "gerber_layers": [
+      "Gerber_BoardOutlineLayer.GKO",
+      "Gerber_BottomLayer.GBL",
+      "Gerber_BottomSolderMaskLayer.GBS",
+      "Gerber_TopLayer.GTL",
+      "Gerber_TopSolderMaskLayer.GTS"
+    ],
+    "drill_files": 0,
+    "format": "absolute millimetres, 4:5",
+    "bottom_layers_mirrored_in_export": false
+  },
+  "board_outline": {
+    "file": "Gerber_BoardOutlineLayer.GKO",
+    "sha256": "7dc1f8e0e6aff3eb3bdf38b1b5e3c0a30cc7ef6ee99a2933c493f7f79b86c24c",
+    "width_mm": 85.6,
+    "height_mm": 54,
+    "radius_mm": 3.18,
+    "closed": true,
+    "straight_draws": 4,
+    "clockwise_quarter_arcs": 4,
+    "aperture_diameter_mm": 0.15,
+    "interpretation": "0.15mm outline stroke is a tooling display width; nominal contour is the path center line.",
+    "actual_commands": [
+      "G01X318000Y0D02*",
+      "G01X8242000Y0D01*",
+      "G02X8560000Y-318000I0J-318000D01*",
+      "G01X8560000Y-5082000D01*",
+      "G02X8242000Y-5400000I-318000J0D01*",
+      "G01X318000Y-5400000D01*",
+      "G02X0Y-5082000I0J318000D01*",
+      "G01X0Y-318000D01*",
+      "G02X318000Y0I318000J0D01*"
+    ]
+  }
+}
